@@ -1,0 +1,13 @@
+services:
+  audio:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: d8devs/audio-service:latest
+    container_name: audio-service
+    environment:
+      - STT_MODEL=small
+      - STT_COMPUTE_TYPE=int8
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
